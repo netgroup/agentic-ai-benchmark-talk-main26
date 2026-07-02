@@ -1,0 +1,11 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*~
+
+# node (only used transiently to vendor Reveal)
+node_modules/
+package.json
+package-lock.json
+
+# keep docs/slides/assets/reveal/ (vendored, committed on purpose)

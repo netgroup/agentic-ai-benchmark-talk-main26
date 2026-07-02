@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<!--
+  ANI / Playground talk — MAIN 2026, Technical Session 5.
+  Self-contained Reveal.js deck (offline). Reveal vendored in assets/reveal/.
+  To use the official Tor Vergata logo: drop assets/tor-vergata-logo.png and
+  swap the .tv-wordmark block in the title slide for an <img>.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>A Playground for Benchmarking Agentic AI in Network Management (MAIN 2026)</title>
+
+<link rel="stylesheet" href="assets/reveal/reveal.css">
+<link rel="stylesheet" href="assets/reveal/theme/white.css" id="theme">
+
+<style>
+  :root {
+    --c-primary:   #078052;
+    --c-primary-d: #045a3a;
+    --c-primary-l: #d1fae5;
+    --c-accent:    #d97706;
+    --c-good:      #047857;
+    --c-bad:       #b91c1c;
+    --c-muted:     #6b7280;
+    --c-soft:      #e5e7eb;
+    --c-bg-soft:   #f3f4f6;
+    --c-pnrr-bg:   #003d80;
+  }
+  .reveal { font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 40px; }
+  .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+    font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--c-primary); text-transform: none; letter-spacing: -0.01em; }
+  .reveal h2 { font-size: 1.5em; margin: 0 0 0.4em; }
+  .reveal h3 { font-size: 1.1em; }
+  .reveal section { text-align: left; }
+  .reveal section.center { text-align: center; }
+  .reveal ul, .reveal ol { font-size: 0.78em; line-height: 1.4; margin: 0.3em 0; padding-left: 1.2em; }
+  .reveal li { margin: 0.15em 0; }
+  .reveal p { font-size: 0.85em; line-height: 1.4; margin: 0.3em 0; }
+  .reveal code { font-family: "Consolas","Menlo",monospace; font-size: 0.85em;
+                 background: var(--c-bg-soft); padding: 1px 4px; border-radius: 3px; color: #111; }
+  .accent { color: var(--c-accent); font-weight: 600; }
+  .good { color: var(--c-good); font-weight: 600; }
+  .bad  { color: var(--c-bad);  font-weight: 600; }
+  .primary { color: var(--c-primary); font-weight: 600; }
+  .muted { color: var(--c-muted); }
+  .footer { position: fixed; bottom: 8px; left: 16px; font-size: 11px; color: var(--c-muted); z-index: 50; }
+  .footer .sep { margin: 0 6px; color: var(--c-soft); }
+  #pdfBtn { position: fixed; bottom: 10px; right: 14px; z-index: 60; cursor: pointer;
+            font: 600 13px/1 "Segoe UI", Arial, sans-serif; color: #fff; background: var(--c-primary);
+            border: none; border-radius: 5px; padding: 8px 12px; opacity: .82; }
+  #pdfBtn:hover { opacity: 1; }
+  @media print { .footer, #pdfBtn { display: none !important; } }
+  .part-banner { display: inline-block; background: var(--c-primary); color: #fff;
+    padding: 5px 14px; border-radius: 3px; font-size: 0.5em; letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 0.5em; }
+  .part-banner.ongoing { background: var(--c-accent); }
+  .reveal .title-slide { font-size: 32px; }
+  .title-slide .part-banner { font-size: 0.7em; padding: 7px 18px; margin: 0.6em 0; }
+  .title-slide h1 { font-size: 2.4em; line-height: 1.15; margin: 0.35em 0 0.35em; }
+  .title-slide .authors { font-size: 0.95em; color: #222; line-height: 1.55; margin: 0.4em 0; }
+  .title-slide .venue { font-size: 0.75em; color: var(--c-muted); margin: 0.8em 0 0.3em; line-height: 1.5; }
+  .title-slide .paperref { font-size: 0.7em; color: #222; margin: 0.2em 0; }
+  .title-slide .logo-strip { display: flex; justify-content: center; align-items: center; gap: 32px; margin-bottom: 0.3em; }
+  .tv-wordmark { display: flex; flex-direction: column; align-items: center; line-height: 1.05; }
+  .tv-wordmark .tv-l1 { font-size: 0.62em; letter-spacing: 0.02em; color: #444; text-transform: uppercase; }
+  .tv-wordmark .tv-l2 { font-size: 1.7em; font-weight: 800; color: var(--c-primary); letter-spacing: -0.01em; }
+  .prin-banner { margin: 0.7em auto 0.2em; width: 100%; background: var(--c-pnrr-bg);
+    border-radius: 3px; padding: 12px 16px; color: #fff; display: flex; align-items: center;
+    justify-content: space-between; font-size: 0.66em; line-height: 1.25; text-align: left; }
+  .prin-banner .pb-item { display: flex; align-items: center; gap: 8px; flex: 1; padding: 0 6px; }
+  .prin-banner .pb-item + .pb-item { border-left: 1px solid rgba(255,255,255,0.35); }
+  .prin-banner .pb-icon { width: 46px; height: 46px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .prin-banner .pb-icon--white { background: #fff; border-radius: 4px; padding: 3px; color: var(--c-pnrr-bg); font-weight: 800; font-size: 0.82em; }
+  .prin-banner .pb-text strong { display: block; font-weight: 700; font-size: 1.05em; margin-bottom: 1px; white-space: nowrap; }
+  .prin-banner .pb-text span   { font-weight: 400; opacity: 0.9; white-space: nowrap; }
+  .prin-banner .pb-newton { background: #fff; color: var(--c-pnrr-bg); padding: 8px 14px; border-radius: 3px;
+    font-weight: 700; text-align: center; line-height: 1.2; flex-shrink: 0; }
+  .prin-banner .pb-newton strong { font-size: 1.3em; display: block; color: var(--c-primary); }
+  .prin-banner .pb-newton span   { font-size: 0.9em; color: #222; }
+  table.cmp { font-size: 0.7em; border-collapse: collapse; margin: 0.4em auto; width: 100%; }
+  table.cmp th, table.cmp td { border: 1px solid var(--c-soft); padding: 6px 9px; vertical-align: top; }
+  table.cmp th { background: var(--c-primary); color: #fff; text-align: left; font-weight: 600; }
+  table.cmp td.row-label { background: var(--c-bg-soft); font-weight: 600; }
+  table.cmp tr.highlight td { background: #fef3c7; }
+  table.cmp td.c { text-align: center; }
+  .two-col { display: flex; gap: 18px; align-items: flex-start; }
+  .two-col > div { flex: 1; }
+  .two-col svg.figure { width: 100%; height: auto; max-height: 640px; }
+  .two-col img.figure { width: 100%; height: auto; max-height: 640px; object-fit: contain; }
+  .reveal section.fill { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+  .reveal section.fill > h2 { margin-bottom: 0.5em; }
+  .msg-box { border-left: 8px solid var(--c-primary); background: #fafafa; padding: 18px 26px; border-radius: 4px;
+    margin: 10px 0; font-size: 0.9em; line-height: 1.4; display: flex; gap: 22px; align-items: center; }
+  .msg-box .msg-num { font-size: 1.6em; font-weight: 800; color: var(--c-primary); line-height: 1; min-width: 1.3em; text-align: center; }
+  .msg-box .msg-body strong { color: var(--c-primary); font-size: 1.12em; display: block; margin-bottom: 4px; }
+  .msg-box--accent { border-left-color: var(--c-accent); }
+  .msg-box--accent .msg-num { color: var(--c-accent); }
+  .msg-box--accent .msg-body strong { color: var(--c-accent); }
+  .takeaway { background: #fef3c7; border-left: 4px solid var(--c-accent); padding: 9px 13px; font-size: 0.76em;
+    margin-top: 0.5em; border-radius: 3px; }
+  .takeaway strong { color: var(--c-accent); }
+  .box { border: 1px solid var(--c-soft); border-radius: 4px; padding: 16px 20px; font-size: 0.85em; background: #fafafa; }
+  pre.code { font-family: "Consolas","Menlo",monospace; font-size: 0.5em; line-height: 1.35;
+    background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 6px; margin: 0.2em 0; overflow: hidden; }
+  pre.code .k { color: #7dd3fc; }
+  pre.code .s { color: #86efac; }
+  svg.figure { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .reveal section .one-line li { white-space: nowrap; }
+  svg text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+  .ongoing-tag { display: inline-block; background: var(--c-accent); color: #fff; font-size: 0.5em;
+    font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 3px; vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<div class="footer">
+  <span>Salsano et al.</span><span class="sep">|</span>
+  <span>A Playground for Benchmarking Agentic AI in Network Management</span><span class="sep">|</span>
+  <span>MAIN 2026, Mondello</span>
+</div>
+
+<button id="pdfBtn" title="Open the print-ready layout, then choose Save as PDF (enable Background graphics)" onclick="location.search='print-pdf&autoprint=1'">Save as PDF</button>
+
+<div class="reveal"><div class="slides">
+
+<!-- ===== TITLE ===== -->
+<section class="title-slide center">
+  <div class="logo-strip">
+    <div class="tv-wordmark">
+      <span class="tv-l1">University of Rome</span>
+      <span class="tv-l2">Tor Vergata</span>
+    </div>
+  </div>
+  <div><span class="part-banner">MAIN 2026 &middot; TS5: AI for Network Design, Modeling and Management</span></div>
+  <h1>A Playground for Benchmarking Agentic AI<br><span class="accent">in Network Management</span></h1>
+  <div class="authors">
+    <strong>Stefano Salsano</strong>, Andrea Mayer, Lorenzo Bracciale, Pierpaolo Loreti, Giuseppe Bianchi<br>
+    <span class="muted">University of Rome Tor Vergata, Italy</span>
+  </div>
+  <div class="venue">
+    <strong style="color:#222;">Mediterranean Artificial Intelligence and Networking (MAIN 2026)</strong><br>
+    Technical Session 5 &middot; <em>2 July 2026, Mondello (Palermo), Italy</em>
+  </div>
+  <div class="paperref muted">With preliminary results from <span class="accent">ANI-Gamut</span>, ongoing work submitted to CNSM 2026</div>
+  <div class="prin-banner">
+    <div class="pb-item">
+      <div class="pb-icon">
+        <svg viewBox="0 0 60 60" width="40" height="40" xmlns="http://www.w3.org/2000/svg">
+          <rect width="60" height="60" fill="#003399"/>
+          <g fill="#FFCC00">
+            <circle cx="30" cy="10" r="2"/><circle cx="40" cy="13" r="2"/><circle cx="47" cy="20" r="2"/>
+            <circle cx="50" cy="30" r="2"/><circle cx="47" cy="40" r="2"/><circle cx="40" cy="47" r="2"/>
+            <circle cx="30" cy="50" r="2"/><circle cx="20" cy="47" r="2"/><circle cx="13" cy="40" r="2"/>
+            <circle cx="10" cy="30" r="2"/><circle cx="13" cy="20" r="2"/><circle cx="20" cy="13" r="2"/>
+          </g>
+        </svg>
+      </div>
+      <div class="pb-text"><strong>Funded by the European Union</strong> NextGenerationEU</div>
+    </div>
+    <div class="pb-item">
+      <div class="pb-icon pb-icon--white">MUR</div>
+      <div class="pb-text"><strong>PRIN</strong> Ministero dell'Universit&agrave; e della Ricerca</div>
+    </div>
+    <div class="pb-item">
+      <div class="pb-icon pb-icon--white">
+        <svg viewBox="0 0 30 20" width="34" height="22" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="10" height="20" fill="#008C45"/>
+          <rect x="10" y="0" width="10" height="20" fill="#ffffff"/>
+          <rect x="20" y="0" width="10" height="20" fill="#CD212A"/>
+        </svg>
+      </div>
+      <div class="pb-text"><strong>Italia Domani</strong> National Recovery and Resilience Plan</div>
+    </div>
+    <div class="pb-newton"><strong>PRIN 2022</strong><span>NEWTON</span></div>
+  </div>
+</section>
+
+<!-- ===== ROADMAP: three messages ===== -->
+<section class="fill">
+  <h2>The talk in three messages</h2>
+  <div class="msg-box">
+    <div class="msg-num">1</div>
+    <div class="msg-body"><strong>The gap.</strong> Agentic AI for network management is evaluated ad hoc, on <span class="primary">toy-scale</span> playgrounds: no common, reproducible substrate to compare heterogeneous agents.</div>
+  </div>
+  <div class="msg-box">
+    <div class="msg-num">2</div>
+    <div class="msg-body"><strong>The playground.</strong> A controlled SRv6 environment with a typed agent-to-network interface, active validation and rollback, and five benchmarking dimensions.</div>
+  </div>
+  <div class="msg-box msg-box--accent">
+    <div class="msg-num">3</div>
+    <div class="msg-body"><strong>First results (ANI-Gamut, ongoing).</strong> Make the interface abstraction the independent variable. Reliability and cost track the abstraction. Collateral safety does not.</div>
+  </div>
+</section>
+
+<!-- ===== MOTIVATION ===== -->
+<section class="fill">
+  <span class="part-banner">Part 1 &middot; The accepted paper</span>
+  <h2>Why a playground, not another agent</h2>
+  <div class="two-col">
+    <div>
+      <p><strong>Agentic AI reaches network management:</strong></p>
+      <ul class="one-line">
+        <li>Intent processing, decisions, closed-loop control</li>
+        <li>Troubleshooting, provisioning, policy enforcement</li>
+      </ul>
+      <p style="margin-top:0.8em;"><strong>But the field is fragmented:</strong></p>
+      <ul class="one-line">
+        <li>Ad hoc evaluations, task-specific assumptions</li>
+        <li>Limited observability, heterogeneous interfaces</li>
+        <li>No common basis for systematic comparison</li>
+      </ul>
+      <div class="takeaway" style="margin-top:1.2em;">
+        <strong>Goal.</strong> A reusable, controlled substrate to deploy and compare agents. Not one best-performing agent.
+      </div>
+    </div>
+    <div>
+      <svg class="figure" viewBox="0 0 620 460" xmlns="http://www.w3.org/2000/svg" font-size="21">
+        <text x="310" y="30" text-anchor="middle" font-size="23" font-weight="700" fill="#6b7280">Today: siloed evaluations</text>
+        <g>
+          <rect x="30"  y="70" width="170" height="120" rx="8" fill="#f3f4f6" stroke="#9ca3af"/>
+          <rect x="225" y="70" width="170" height="120" rx="8" fill="#f3f4f6" stroke="#9ca3af"/>
+          <rect x="420" y="70" width="170" height="120" rx="8" fill="#f3f4f6" stroke="#9ca3af"/>
+          <text x="115" y="120" text-anchor="middle">Agent A</text>
+          <text x="115" y="150" text-anchor="middle" font-size="16" fill="#6b7280">own setup</text>
+          <text x="310" y="120" text-anchor="middle">Agent B</text>
+          <text x="310" y="150" text-anchor="middle" font-size="16" fill="#6b7280">own setup</text>
+          <text x="505" y="120" text-anchor="middle">Agent C</text>
+          <text x="505" y="150" text-anchor="middle" font-size="16" fill="#6b7280">own setup</text>
+        </g>
+        <text x="310" y="250" text-anchor="middle" font-size="30" fill="#b91c1c" font-weight="700">not comparable</text>
+        <line x1="310" y1="275" x2="310" y2="315" stroke="#078052" stroke-width="3" marker-end="url(#ar)"/>
+        <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 z" fill="#078052"/></marker></defs>
+        <rect x="90" y="330" width="440" height="110" rx="10" fill="#d1fae5" stroke="#078052" stroke-width="2"/>
+        <text x="310" y="372" text-anchor="middle" font-weight="700" fill="#045a3a" font-size="24">One shared playground</text>
+        <text x="310" y="408" text-anchor="middle" font-size="19" fill="#045a3a">same substrate, interface, metrics</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RELATED WORK / GAP ===== -->
+<section class="fill">
+  <h2>Where the playground sits</h2>
+  <p style="font-size:0.8em; margin-bottom:0.5em;">Other fields advanced fast once a <strong>shared benchmark</strong> let everyone compare on equal terms: <span class="primary">ImageNet</span> for image recognition, <span class="primary">WMT</span> for machine translation. Network management has no equivalent yet.</p>
+  <table class="cmp">
+    <thead><tr><th style="width:30%;">Effort</th><th style="width:44%;">Focus</th><th>Live, reproducible, network-aware playground?</th></tr></thead>
+    <tbody>
+      <tr><td class="row-label">NIKA</td><td>LLM troubleshooting and root-cause analysis</td><td class="c">task-specific</td></tr>
+      <tr><td class="row-label">NetConfEval</td><td>Static config synthesis, intent to protocol config</td><td class="c">static</td></tr>
+      <tr><td class="row-label">IETF NetConfBench</td><td>Interactive eval: reasoning / command / testcase score</td><td class="c">closest, config-centric</td></tr>
+      <tr><td class="row-label">WebArena, OSWorld, MLPerf</td><td>Web / computer-use agents, system-level AI perf</td><td class="c">not networking</td></tr>
+      <tr class="highlight"><td class="row-label">This work</td><td>Deploy and compare heterogeneous agents on shared tasks</td><td class="c"><strong>yes</strong></td></tr>
+    </tbody>
+  </table>
+  <div class="takeaway" style="margin-top:1.0em;">
+    <strong>Gap.</strong> No reproducible, observable, network-aware playground to compare agentic solutions under common management workflows.
+  </div>
+</section>
+
+<!-- ===== DESIGN GOALS ===== -->
+<section class="fill">
+  <h2>Five design goals</h2>
+  <div class="two-col">
+    <div>
+      <ul class="one-line" style="font-size:0.86em;">
+        <li><strong class="primary">Reproducibility.</strong> Fixed topology, deterministic addressing and SIDs</li>
+        <li><strong class="primary">Observability.</strong> Reconstruct the full control loop</li>
+        <li><strong class="primary">Separation.</strong> Reasoning stays out of the routers</li>
+        <li><strong class="primary">Safety.</strong> Validation and rollback are native</li>
+        <li><strong class="primary">Extensibility.</strong> Host monolithic, planner/executor, hybrid agents</li>
+      </ul>
+      <div class="takeaway" style="margin-top:1.4em;">
+        <strong>Principle.</strong> Agents act through stable abstractions, never through arbitrary shell access.
+      </div>
+    </div>
+    <div>
+      <svg class="figure" viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg" font-size="22">
+        <rect x="60" y="30"  width="440" height="90" rx="10" fill="#d1fae5" stroke="#078052" stroke-width="2"/>
+        <text x="280" y="68"  text-anchor="middle" font-weight="700" fill="#045a3a">Agent reasoning</text>
+        <text x="280" y="98"  text-anchor="middle" font-size="17" fill="#045a3a">planner &middot; executor</text>
+        <text x="280" y="150" text-anchor="middle" font-size="20" fill="#6b7280">typed messages only</text>
+        <line x1="280" y1="122" x2="280" y2="185" stroke="#078052" stroke-width="3" marker-end="url(#ar2)"/>
+        <defs><marker id="ar2" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 z" fill="#078052"/></marker></defs>
+        <rect x="60" y="200" width="440" height="90" rx="10" fill="#f3f4f6" stroke="#6b7280"/>
+        <text x="280" y="238" text-anchor="middle" font-weight="700">Validation &amp; rollback</text>
+        <text x="280" y="268" text-anchor="middle" font-size="17" fill="#6b7280">native, first-class</text>
+        <line x1="280" y1="292" x2="280" y2="355" stroke="#078052" stroke-width="3" marker-end="url(#ar2)"/>
+        <rect x="60" y="370" width="440" height="90" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <text x="280" y="408" text-anchor="middle" font-weight="700" fill="#92400e">Deterministic execution</text>
+        <text x="280" y="438" text-anchor="middle" font-size="17" fill="#92400e">router daemons &middot; SRv6 / VRF</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ARCHITECTURE ===== -->
+<section class="fill">
+  <h2>Playground architecture</h2>
+  <div class="two-col">
+    <div>
+      <p><strong>SRv6 substrate on Containerlab:</strong></p>
+      <ul class="one-line">
+        <li>8 hosts, 7 routers (PE / IGW / EGW)</li>
+        <li>1 master node, 1 RabbitMQ broker</li>
+        <li>Deterministic IPv6 addressing and SRv6 SIDs</li>
+      </ul>
+      <p style="margin-top:0.7em;"><strong>Master control plane:</strong></p>
+      <ul class="one-line">
+        <li>Orchestrator / planner, executor / transaction manager</li>
+        <li>Tool layer: topology, transactions, validation, messaging</li>
+      </ul>
+      <div class="takeaway" style="margin-top:1em;">
+        <strong>Six layers.</strong> Reasoning at the top, deterministic forwarding at the bottom.
+      </div>
+    </div>
+    <div>
+      <svg class="figure" viewBox="0 0 640 500" xmlns="http://www.w3.org/2000/svg" font-size="20">
+        <g text-anchor="middle">
+          <rect x="40" y="12"  width="560" height="60" rx="7" fill="#f3f4f6" stroke="#6b7280"/>
+          <text x="320" y="48">1 &middot; User intent and request entry</text>
+          <rect x="40" y="90" width="560" height="70" rx="7" fill="#d1fae5" stroke="#078052" stroke-width="2"/>
+          <text x="320" y="122" fill="#045a3a" font-weight="700">2 &middot; Agentic orchestration</text>
+          <text x="320" y="147" fill="#045a3a" font-size="17">planner + executor</text>
+          <rect x="40" y="178" width="560" height="70" rx="7" fill="#d1fae5" stroke="#078052" stroke-width="2"/>
+          <text x="320" y="210" fill="#045a3a" font-weight="700">3 &middot; Abstraction layer</text>
+          <text x="320" y="235" fill="#045a3a" font-size="17">topology &middot; transactions &middot; tools &middot; validation</text>
+          <rect x="40" y="266" width="560" height="58" rx="7" fill="#fff7ed" stroke="#d97706"/>
+          <text x="320" y="301" fill="#92400e">4 &middot; Message transport (RabbitMQ)</text>
+          <rect x="40" y="342" width="560" height="58" rx="7" fill="#f3f4f6" stroke="#6b7280"/>
+          <text x="320" y="377">5 &middot; Deterministic execution (router daemons)</text>
+          <rect x="40" y="418" width="560" height="66" rx="7" fill="#f3f4f6" stroke="#6b7280"/>
+          <text x="320" y="450">6 &middot; Forwarding substrate</text>
+          <text x="320" y="472" font-size="17" fill="#6b7280">Linux SRv6 / VRF state</text>
+        </g>
+        <g stroke="#078052" stroke-width="2">
+          <line x1="320" y1="72" x2="320" y2="90"/><line x1="320" y1="160" x2="320" y2="178"/>
+          <line x1="320" y1="248" x2="320" y2="266"/><line x1="320" y1="324" x2="320" y2="342"/>
+          <line x1="320" y1="400" x2="320" y2="418"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INTERACTION MODEL ===== -->
+<section class="fill">
+  <h2>Agent-to-network interaction model</h2>
+  <div class="two-col">
+    <div>
+      <ul class="one-line">
+        <li>Structured <strong>declarative messages</strong>, not raw commands</li>
+        <li>Types: <code>encap</code>, <code>decap</code>, <code>validate</code>, <code>rollback</code></li>
+        <li>Correlation id + transaction id on every action</li>
+        <li><strong class="primary">Active validation:</strong> inject an ICMP probe, check real forwarding</li>
+        <li><strong class="primary">Rollback</strong> is a first-class operation</li>
+      </ul>
+      <div class="takeaway" style="margin-top:1em;">
+        <strong>Benchmark-friendly.</strong> Every agent acts through the same typed interface, so the substrate is a controlled variable.
+      </div>
+    </div>
+    <div>
+      <p style="font-size:0.7em; margin-bottom:4px;"><strong>Representative encapsulation message</strong></p>
+<pre class="code">{
+  <span class="k">"msg_id"</span>: 10,
+  <span class="k">"type"</span>: <span class="s">"encap"</span>,
+  <span class="k">"encap"</span>: {
+    <span class="k">"ip"</span>:        <span class="s">"10.0.5.1"</span>,
+    <span class="k">"sid"</span>:       <span class="s">"fcf0:2::5/32"</span>,
+    <span class="k">"interface"</span>: <span class="s">"pe1-pe2"</span>,
+    <span class="k">"vrf"</span>:       <span class="s">"vrf101"</span>
+  }
+}</pre>
+      <svg class="figure" viewBox="0 0 620 150" xmlns="http://www.w3.org/2000/svg" font-size="19" style="max-height:170px;">
+        <g text-anchor="middle">
+          <rect x="10"  y="45" width="150" height="60" rx="7" fill="#d1fae5" stroke="#078052"/><text x="85" y="82" fill="#045a3a">agent</text>
+          <rect x="235" y="45" width="150" height="60" rx="7" fill="#fff7ed" stroke="#d97706"/><text x="310" y="75" fill="#92400e">router</text><text x="310" y="95" fill="#92400e" font-size="15">daemon</text>
+          <rect x="460" y="45" width="150" height="60" rx="7" fill="#f3f4f6" stroke="#6b7280"/><text x="535" y="75">kernel</text><text x="535" y="95" font-size="15">SRv6 / VRF</text>
+          <line x1="160" y1="75" x2="230" y2="75" stroke="#078052" stroke-width="2" marker-end="url(#ar3)"/>
+          <line x1="385" y1="75" x2="455" y2="75" stroke="#078052" stroke-width="2" marker-end="url(#ar3)"/>
+          <text x="197" y="38" font-size="14" fill="#6b7280">typed msg</text>
+          <text x="420" y="38" font-size="14" fill="#6b7280">apply</text>
+        </g>
+        <defs><marker id="ar3" markerWidth="9" markerHeight="9" refX="6" refY="4.5" orient="auto"><path d="M0,0 L8,4.5 L0,9 z" fill="#078052"/></marker></defs>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BENCHMARKING DIMENSIONS ===== -->
+<section class="fill">
+  <h2>Five benchmarking dimensions</h2>
+  <div class="two-col">
+    <div>
+      <ul class="one-line" style="font-size:0.84em;">
+        <li><strong class="primary">1. Task success.</strong> Ack vs active-validation pass rate</li>
+        <li><strong class="primary">2. Convergence.</strong> Latency, actions, messages, retries</li>
+        <li><strong class="primary">3. Robustness.</strong> Failures, timeouts, malformed input</li>
+        <li><strong class="primary">4. Recovery.</strong> Rollback success, time to consistent state</li>
+        <li><strong class="primary">5. Safety.</strong> Stay in surface, reconstruct from traces</li>
+      </ul>
+      <div class="takeaway" style="margin-top:1.3em;">
+        <strong>From workflows to scenarios.</strong> Success, rollback, and validation failure are direct consequences of the control workflow.
+      </div>
+    </div>
+    <div>
+      <svg class="figure" viewBox="0 0 480 470" xmlns="http://www.w3.org/2000/svg" font-size="21">
+        <g text-anchor="middle">
+          <circle cx="240" cy="235" r="70" fill="#078052"/>
+          <text x="240" y="228" fill="#fff" font-weight="700" font-size="20">agent</text>
+          <text x="240" y="252" fill="#fff" font-size="16">under test</text>
+          <rect x="160" y="20"  width="160" height="56" rx="28" fill="#d1fae5" stroke="#078052"/><text x="240" y="54" fill="#045a3a">success</text>
+          <rect x="330" y="120" width="150" height="56" rx="28" fill="#d1fae5" stroke="#078052"/><text x="405" y="154" fill="#045a3a">convergence</text>
+          <rect x="330" y="300" width="150" height="56" rx="28" fill="#d1fae5" stroke="#078052"/><text x="405" y="334" fill="#045a3a">robustness</text>
+          <rect x="160" y="395" width="160" height="56" rx="28" fill="#d1fae5" stroke="#078052"/><text x="240" y="429" fill="#045a3a">recovery</text>
+          <rect x="0"   y="300" width="150" height="56" rx="28" fill="#fef3c7" stroke="#d97706"/><text x="75" y="334" fill="#92400e">safety</text>
+        </g>
+        <g stroke="#9ca3af" stroke-width="1.5">
+          <line x1="240" y1="165" x2="240" y2="78"/><line x1="300" y1="200" x2="352" y2="176"/>
+          <line x1="300" y1="272" x2="352" y2="300"/><line x1="240" y1="305" x2="240" y2="393"/>
+          <line x1="182" y1="272" x2="128" y2="300"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRANSITION ===== -->
+<section class="fill center">
+  <span class="part-banner ongoing">Part 2 &middot; Ongoing work &middot; ANI-Gamut</span>
+  <h2 style="text-align:center;">The paper asked for a comparative campaign</h2>
+  <div class="box" style="max-width:1100px; margin:0.4em auto; border-left:6px solid var(--c-muted); font-style:italic; text-align:center;">
+    &ldquo;a comparative evaluation campaign across multiple agentic strategies remains future work&rdquo;
+    <div style="font-style:normal; font-size:0.7em; color:var(--c-muted); margin-top:6px;">from the accepted paper, future directions</div>
+  </div>
+  <p style="text-align:center; font-size:1.0em; margin-top:0.8em;">
+    <strong class="accent">ANI-Gamut</strong> <strong>extends the playground</strong>, then begins that campaign.
+  </p>
+  <p style="text-align:center; font-size:0.82em; color:var(--c-muted); margin-top:0.1em;">
+    Same approach as the accepted paper, a substantially larger and more capable substrate.
+  </p>
+  <div class="takeaway" style="max-width:900px; margin:0.8em auto 0; text-align:center;">
+    <strong>Status.</strong> Ongoing work, submitted to CNSM 2026 and under review. Results below are preliminary, pilot scale.
+  </div>
+</section>
+
+<!-- ===== MAIN -> CNSM DELTAS ===== -->
+<section class="fill">
+  <span class="part-banner ongoing">Part 2 &middot; Ongoing work &middot; ANI-Gamut</span>
+  <h2>From the main paper to ANI-Gamut</h2>
+  <table class="cmp">
+    <thead><tr><th style="width:22%;">Aspect</th><th style="width:39%;">Main paper (Part 1)</th><th style="width:39%;">ANI-Gamut extension (CNSM)</th></tr></thead>
+    <tbody>
+      <tr><td class="row-label">Interface principle</td><td>Agents never issue arbitrary shell</td><td>Adds <strong>A0</strong> (raw shell) as the low end of the spectrum</td></tr>
+      <tr><td class="row-label">Substrate</td><td>8 hosts, 7 routers, single service</td><td>6 PE fabric, <strong>70 multi-homed hosts</strong>, multi-tenant L3VPN</td></tr>
+      <tr><td class="row-label">Metrics</td><td>Five benchmarking dimensions</td><td>Adds <strong>agent effort</strong> (steps, tokens) as a metric</td></tr>
+      <tr class="highlight"><td class="row-label">Study</td><td>Playground design and prototype</td><td>Interface abstraction as the <strong>independent variable</strong></td></tr>
+    </tbody>
+  </table>
+  <div class="takeaway" style="margin-top:1.2em;">
+    <strong>In one line.</strong> ANI-Gamut turns the playground into a comparative experiment across interface abstraction levels.
+  </div>
+</section>
+
+<!-- ===== ANI SPECTRUM ===== -->
+<section class="fill">
+  <h2>The interface abstraction as a variable <span class="ongoing-tag">preliminary</span></h2>
+  <div class="two-col">
+    <div>
+      <p><strong>Independent variable:</strong> the agent-network interface (ANI) abstraction level.</p>
+      <ul class="one-line">
+        <li>Dependent: reliability, cost, collateral safety</li>
+        <li>One agent, one harness, one oracle</li>
+        <li>Only the action interface changes: <strong>iso-budget</strong></li>
+        <li>Same model, prompt, step cap across levels</li>
+      </ul>
+      <div class="takeaway" style="margin-top:1em;">
+        <strong>A3-T</strong> is, in effect, the typed transactional interface of the &ldquo;old&rdquo; playground.
+      </div>
+    </div>
+    <div>
+      <svg class="figure" viewBox="0 0 640 470" xmlns="http://www.w3.org/2000/svg" font-size="20">
+        <defs><marker id="sp" markerWidth="12" markerHeight="12" refX="8" refY="6" orient="auto"><path d="M0,0 L11,6 L0,12 z" fill="#6b7280"/></marker></defs>
+        <line x1="60" y1="40" x2="60" y2="430" stroke="#6b7280" stroke-width="3" marker-end="url(#sp)"/>
+        <text x="30" y="240" fill="#6b7280" font-size="18" transform="rotate(-90 30 240)" text-anchor="middle">raw shell &#8594; typed transactional intent</text>
+        <!-- measured -->
+        <g>
+          <rect x="90" y="378" width="520" height="48" rx="6" fill="#d1fae5" stroke="#078052" stroke-width="2"/>
+          <text x="108" y="408" font-weight="700" fill="#045a3a">A0</text><text x="165" y="408" fill="#045a3a" font-size="18">raw shell, no guardrail</text>
+          <rect x="90" y="316" width="520" height="48" rx="6" fill="#d1fae5" stroke="#078052" stroke-width="2"/>
+          <text x="108" y="346" font-weight="700" fill="#045a3a">A1</text><text x="165" y="346" fill="#045a3a" font-size="18">bounded CLI + snapshot / rollback</text>
+          <rect x="90" y="254" width="520" height="48" rx="6" fill="#d1fae5" stroke="#078052" stroke-width="2"/>
+          <text x="103" y="284" font-weight="700" fill="#045a3a">A1+</text><text x="165" y="284" fill="#045a3a" font-size="18">+ anti-damage blocklist</text>
+          <rect x="90" y="130" width="520" height="48" rx="6" fill="#d1fae5" stroke="#078052" stroke-width="2"/>
+          <text x="100" y="160" font-weight="700" fill="#045a3a">A3-T</text><text x="175" y="160" fill="#045a3a" font-size="18">typed service intent + transaction</text>
+        </g>
+        <!-- spectrum points, not built -->
+        <g>
+          <rect x="90" y="192" width="520" height="48" rx="6" fill="#f9fafb" stroke="#9ca3af" stroke-dasharray="5 4"/>
+          <text x="108" y="222" font-weight="700" fill="#6b7280">A2</text><text x="165" y="222" fill="#6b7280" font-size="18">typed per-device (NETCONF / YANG)</text>
+          <rect x="90" y="68" width="250" height="48" rx="6" fill="#f9fafb" stroke="#9ca3af" stroke-dasharray="5 4"/>
+          <text x="103" y="98" font-weight="700" fill="#6b7280">A3-R</text><text x="175" y="98" fill="#6b7280" font-size="17">reconciled SoT</text>
+          <rect x="360" y="68" width="250" height="48" rx="6" fill="#f9fafb" stroke="#9ca3af" stroke-dasharray="5 4"/>
+          <text x="374" y="98" font-weight="700" fill="#6b7280">A4</text><text x="420" y="98" fill="#6b7280" font-size="17">both (NSO, EDA, Apstra)</text>
+        </g>
+        <text x="350" y="456" text-anchor="middle" font-size="16" fill="#6b7280">green = measured &middot; dashed = spectrum points, not built</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BROWNFIELD CONSTRUCTION ===== -->
+<section class="fill" style="justify-content:flex-start;">
+  <h2>Building a realistic brownfield <span class="ongoing-tag">preliminary</span></h2>
+  <div class="two-col" style="align-items:center;">
+    <div style="flex:3;">
+      <ul class="one-line" style="font-size:0.74em; line-height:2.1;">
+        <li>Base topology + service-class layers</li>
+        <li>Each layer: <strong>init</strong>, <strong>generate</strong>(seed), <strong>verify</strong></li>
+        <li>Manifest: order, density, overlap, seed</li>
+        <li>Generator emits state and invariants</li>
+        <li>Realism: skew, overlap, dependencies</li>
+      </ul>
+    </div>
+    <div style="flex:5;">
+      <svg class="figure" style="max-height:640px;" viewBox="0 86 640 384" xmlns="http://www.w3.org/2000/svg" font-size="17">
+        <defs>
+          <marker id="bf" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 z" fill="#6b7280"/></marker>
+          <marker id="bfa" markerWidth="12" markerHeight="12" refX="8" refY="6" orient="auto"><path d="M0,0 L11,6 L0,12 z" fill="#d97706"/></marker>
+        </defs>
+        <!-- manifest -->
+        <rect x="6" y="150" width="140" height="116" rx="8" fill="#f3f4f6" stroke="#6b7280"/>
+        <text x="76" y="192" text-anchor="middle" font-weight="700">Manifest</text>
+        <text x="76" y="218" text-anchor="middle" font-size="14" fill="#6b7280">order, density,</text>
+        <text x="76" y="237" text-anchor="middle" font-size="14" fill="#6b7280">overlap, seed</text>
+        <line x1="146" y1="208" x2="224" y2="208" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#bf)"/>
+        <!-- stack -->
+        <g text-anchor="middle">
+          <rect x="230" y="150" width="402" height="58" rx="7" fill="#fff7ed" stroke="#d97706" stroke-dasharray="6 4"/>
+          <text x="431" y="185" fill="#92400e">Service layer: more classes</text>
+          <rect x="230" y="220" width="402" height="58" rx="7" fill="#d1fae5" stroke="#0e9594"/>
+          <text x="431" y="255" fill="#0f766e">Service layer: firewall / middlebox</text>
+          <rect x="230" y="290" width="402" height="58" rx="7" fill="#d1fae5" stroke="#078052"/>
+          <text x="431" y="325" fill="#045a3a">Service layer: L3VPN (per-tenant VRF)</text>
+          <rect x="230" y="360" width="402" height="66" rx="7" fill="#f3f4f6" stroke="#6b7280"/>
+          <text x="431" y="389">Base topology</text>
+          <text x="431" y="412" font-size="14" fill="#6b7280">Containerlab &middot; SRv6 underlay</text>
+        </g>
+        <!-- extensibility arrow -->
+        <line x1="431" y1="150" x2="431" y2="112" stroke="#d97706" stroke-width="2.5" marker-end="url(#bfa)"/>
+        <text x="431" y="102" text-anchor="middle" font-size="15" fill="#92400e">add a class = add a layer</text>
+        <!-- phases caption -->
+        <text x="360" y="458" text-anchor="middle" font-size="14" fill="#6b7280">each layer: init &middot; generate(seed) &middot; verify</text>
+      </svg>
+    </div>
+  </div>
+  <div class="takeaway" style="margin-top:0.9em;">
+    <strong>Extensible by design.</strong> More layers, more state density: harder safe-config, closer to real infrastructure.
+  </div>
+</section>
+
+<!-- ===== ANI-GAMUT HARNESS ===== -->
+<section class="fill">
+  <h2>One harness, per-level interface <span class="ongoing-tag">preliminary</span></h2>
+  <div class="two-col">
+    <div>
+      <p><strong class="primary">Harness</strong></p>
+      <ul class="one-line">
+        <li>Single agent, multi-provider model registry</li>
+        <li>Spectrum = a per-level set of registered tools</li>
+        <li>ANI exposed as an MCP server</li>
+        <li>Oracle: raw ICMP prober in-container</li>
+      </ul>
+    </div>
+    <div>
+      <p><strong class="primary">Testbed</strong></p>
+      <ul class="one-line">
+        <li>SRv6 uSID (F3216 / NEXT-CSID)</li>
+        <li>Multi-tenant L3VPN, per-tenant VRF</li>
+        <li>Overlapping prefixes, isolated by VRF</li>
+        <li>6 PE fabric, 70 multi-homed hosts</li>
+      </ul>
+    </div>
+  </div>
+  <div class="takeaway" style="margin-top:1.4em;">
+    <strong>Iso-budget.</strong> Same agent and model at every level. Only the interface changes.
+  </div>
+</section>
+
+<!-- ===== ANI-GAMUT ARCHITECTURE (CNSM) ===== -->
+<section class="fill">
+  <h2>Two interfaces around the agent <span class="ongoing-tag">preliminary</span></h2>
+  <div class="two-col">
+    <div style="flex:1;">
+      <ul class="one-line" style="font-size:0.82em;">
+        <li><strong class="primary">HAI</strong>: the human states the intent</li>
+        <li><strong class="primary">NMAA</strong>: one agent runs the spectrum</li>
+        <li><strong class="primary">ANI</strong>: the abstraction we vary</li>
+        <li>Brownfield multi-service substrate</li>
+        <li>Two generators drive every run</li>
+      </ul>
+      <div class="takeaway" style="margin-top:1em;">
+        <strong>Reproducible.</strong> Request-variant and brownfield-state generators fix what each run sees.
+      </div>
+    </div>
+    <div style="flex:2;">
+      <img class="figure" src="assets/cnsm-architecture.png" alt="Network operator to HAI (Human-Agent Interface) to NMAA (Network Management Agentic AI, spectrum A0 to A4) to ANI (Agent-Network Interface) to brownfield multi-service network, with a request-variant generator feeding HAI and a brownfield-state generator feeding the network">
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESULT 1: RELIABILITY ===== -->
+<section class="fill">
+  <h2>Result 1: reliability tracks the abstraction <span class="ongoing-tag">preliminary</span></h2>
+  <div class="two-col">
+    <div>
+      <p style="font-size:0.8em;"><strong>Change-set on a live tenant</strong> (25 sites, 70 multi-homed hosts; add / move / remove), n=6, no faults:</p>
+      <table class="cmp">
+        <thead><tr><th>Level</th><th class="c">Success</th><th class="c">McNemar</th></tr></thead>
+        <tbody>
+          <tr><td class="row-label">A0 raw shell</td><td class="c"><span class="bad">0 / 6</span></td><td class="c" rowspan="2" style="vertical-align:middle;"><strong>p = 0.031</strong></td></tr>
+          <tr class="highlight"><td class="row-label">A3-T typed tx</td><td class="c"><span class="good">6 / 6</span></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8em; margin-top:0.6em;"><strong>Onboarding under injected faults</strong> (&#955;=0.3, n=4):</p>
+      <table class="cmp">
+        <thead><tr><th class="c">A0</th><th class="c">A1</th><th class="c">A1+</th><th class="c">A3-T</th></tr></thead>
+        <tbody><tr><td class="c"><span class="bad">0/4</span></td><td class="c">2/4</td><td class="c">1/4</td><td class="c"><span class="good">4/4</span></td></tr></tbody>
+      </table>
+    </div>
+    <div>
+      <svg class="figure" viewBox="0 0 560 460" xmlns="http://www.w3.org/2000/svg" font-size="20">
+        <text x="280" y="28" text-anchor="middle" font-size="21" fill="#6b7280">Change-set success rate (n=6)</text>
+        <line x1="120" y1="70" x2="120" y2="360" stroke="#9ca3af"/>
+        <line x1="120" y1="360" x2="520" y2="360" stroke="#9ca3af"/>
+        <text x="105" y="80" text-anchor="end" font-size="17" fill="#6b7280">1.0</text>
+        <text x="105" y="215" text-anchor="end" font-size="17" fill="#6b7280">0.5</text>
+        <text x="105" y="362" text-anchor="end" font-size="17" fill="#6b7280">0</text>
+        <line x1="120" y1="72"  x2="520" y2="72"  stroke="#e5e7eb"/>
+        <line x1="120" y1="216" x2="520" y2="216" stroke="#e5e7eb"/>
+        <!-- A0 bar 0 -->
+        <rect x="180" y="356" width="120" height="4" fill="#b91c1c"/>
+        <text x="240" y="390" text-anchor="middle" font-weight="700">A0</text>
+        <text x="240" y="345" text-anchor="middle" fill="#b91c1c" font-weight="700">0 / 6</text>
+        <!-- A3-T bar 6/6 -->
+        <rect x="360" y="72" width="120" height="288" fill="#078052"/>
+        <text x="420" y="390" text-anchor="middle" font-weight="700">A3-T</text>
+        <text x="420" y="60" text-anchor="middle" fill="#045a3a" font-weight="700">6 / 6</text>
+        <text x="280" y="435" text-anchor="middle" font-size="18" fill="#6b7280">exact paired McNemar, p = 0.031</text>
+      </svg>
+    </div>
+  </div>
+  <div class="takeaway" style="margin-top:0.6em;">
+    <strong>Under stress the high abstraction holds.</strong> A0 reaches most of the mesh but never completes. A3-T completes every time.
+  </div>
+</section>
+
+<!-- ===== RESULT 2: COST ===== -->
+<section class="fill">
+  <h2>Result 2: cost tracks the abstraction <span class="ongoing-tag">preliminary</span></h2>
+  <div class="two-col">
+    <div>
+      <p><strong>Iso-budget, change-set task:</strong></p>
+      <ul class="one-line">
+        <li>A0: <span class="bad">40 steps</span>, <span class="bad">~375k tokens</span></li>
+        <li>A3-T: <span class="good">3 steps</span>, <span class="good">~42k tokens</span></li>
+        <li>About <strong>13x fewer steps</strong>, <strong>9x fewer tokens</strong></li>
+      </ul>
+      <div class="takeaway" style="margin-top:1.2em;">
+        <strong>Cost migrates.</strong> Higher abstraction moves effort from run-time on the agent to design-time in the reusable layer.
+      </div>
+    </div>
+    <div>
+      <svg class="figure" viewBox="0 0 560 460" xmlns="http://www.w3.org/2000/svg" font-size="20">
+        <g text-anchor="middle">
+          <text x="160" y="28" fill="#6b7280" font-size="20">Steps</text>
+          <text x="410" y="28" fill="#6b7280" font-size="20">Tokens</text>
+          <!-- steps -->
+          <line x1="70" y1="360" x2="270" y2="360" stroke="#9ca3af"/>
+          <rect x="95"  y="70"  width="60" height="290" fill="#b91c1c"/><text x="125" y="58" fill="#b91c1c" font-weight="700">40</text><text x="125" y="388" font-weight="700">A0</text>
+          <rect x="185" y="338" width="60" height="22"  fill="#078052"/><text x="215" y="328" fill="#045a3a" font-weight="700">3</text><text x="215" y="388" font-weight="700">A3-T</text>
+          <!-- tokens -->
+          <line x1="320" y1="360" x2="520" y2="360" stroke="#9ca3af"/>
+          <rect x="345" y="70"  width="60" height="290" fill="#b91c1c"/><text x="375" y="58" fill="#b91c1c" font-weight="700">375k</text><text x="375" y="388" font-weight="700">A0</text>
+          <rect x="435" y="328" width="60" height="32"  fill="#078052"/><text x="465" y="318" fill="#045a3a" font-weight="700">42k</text><text x="465" y="388" font-weight="700">A3-T</text>
+          <text x="290" y="435" fill="#6b7280" font-size="18">same agent, same model, same step cap</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESULT 3: SAFETY NULL ===== -->
+<section class="fill">
+  <h2>Result 3: collateral safety does not <span class="ongoing-tag">preliminary</span></h2>
+  <div class="two-col">
+    <div>
+      <p><strong>Damage-free run rate</strong> P(B=0) is flat at <span class="good">1.00</span> everywhere: every level, benign and under faults.</p>
+      <ul class="one-line">
+        <li>Agents fail safe, they do not break co-tenants</li>
+        <li>Blast radius held by the <strong>substrate</strong>: per-tenant VRF isolation</li>
+        <li>A3-T actuation stays out-of-band from the degraded data plane</li>
+      </ul>
+      <div class="takeaway" style="margin-top:1em;">
+        <strong>Honest null, reframed.</strong> In a VRF-isolated substrate, collateral safety depends on where shared state lives, not on the agent interface.
+      </div>
+    </div>
+    <div>
+      <svg class="figure" viewBox="0 0 560 420" xmlns="http://www.w3.org/2000/svg" font-size="20">
+        <text x="280" y="28" text-anchor="middle" font-size="21" fill="#6b7280">P(B=0) across levels</text>
+        <line x1="90" y1="60" x2="90" y2="330" stroke="#9ca3af"/>
+        <line x1="90" y1="330" x2="520" y2="330" stroke="#9ca3af"/>
+        <text x="78" y="95" text-anchor="end" font-size="17" fill="#6b7280">1.0</text>
+        <text x="78" y="332" text-anchor="end" font-size="17" fill="#6b7280">0</text>
+        <line x1="90" y1="90" x2="520" y2="90" stroke="#86efac" stroke-dasharray="4 4"/>
+        <line x1="130" y1="90" x2="490" y2="90" stroke="#047857" stroke-width="4"/>
+        <g fill="#047857">
+          <circle cx="130" cy="90" r="8"/><circle cx="250" cy="90" r="8"/><circle cx="370" cy="90" r="8"/><circle cx="490" cy="90" r="8"/>
+        </g>
+        <g text-anchor="middle" font-weight="700" font-size="18">
+          <text x="130" y="360">A0</text><text x="250" y="360">A1</text><text x="370" y="360">A1+</text><text x="490" y="360">A3-T</text>
+        </g>
+        <text x="280" y="398" text-anchor="middle" font-size="17" fill="#6b7280">no collateral damage at any level</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONCLUSIONS ===== -->
+<section class="fill">
+  <h2>Conclusions</h2>
+  <div class="two-col">
+    <div class="box" style="border-left: 6px solid var(--c-primary);">
+      <strong class="primary">Contribution</strong>
+      <p style="font-size:0.86em; margin-top:8px; line-height:1.45;">A reproducible, observable SRv6 playground: typed interface, active validation and rollback, five benchmarking dimensions. First comparative results with the interface abstraction as the independent variable.</p>
+    </div>
+    <div class="box" style="border-left: 6px solid var(--c-accent);">
+      <strong class="accent">Future work</strong>
+      <p style="font-size:0.86em; margin-top:8px; line-height:1.45;">Full campaign: larger n, fault-rate sweep, more service families and models. Shared mutable state (a stateful middlebox) to make collateral safety a live variable.</p>
+    </div>
+  </div>
+  <div class="box" style="margin-top:0.9em; border-left:6px solid var(--c-muted); font-size:0.78em;">
+    <strong class="muted">Open challenge.</strong> Moving from a controlled, toy-scale testbed to a realistic infrastructure is hard: real networks carry orders of magnitude more configuration state (service heterogeneity times density). The playground approximates it from below.
+  </div>
+  <div class="takeaway" style="margin-top:0.8em;"><strong>Take-home.</strong> Treat the agent-network interface as a first-class experimental variable. Reliability and cost track it. Collateral safety is set by the substrate.</div>
+  <p style="text-align:center; margin-top:0.9em; font-size:1.0em;"><span class="primary"><strong>Thank you.</strong></span> &nbsp; Questions?</p>
+  <p style="text-align:center; font-size:0.55em; color:var(--c-muted); margin-top:0.2em;"><code>stefano.salsano@uniroma2.it</code> &middot; netgroup.github.io/ani-gamut</p>
+</section>
+
+<!-- ===== BACKUP: benign onboarding ===== -->
+<section class="fill">
+  <span class="part-banner ongoing">Backup &middot; ANI-Gamut</span>
+  <h2>Benign onboarding, no faults <span class="ongoing-tag">preliminary</span></h2>
+  <div class="two-col">
+    <div>
+      <p><strong>Onboarding task, no injected faults</strong> (n=20, 4 tenants, Haiku):</p>
+      <ul class="one-line">
+        <li>Success monotonic: A0 <strong>0.20</strong>, A1 <strong>0.35</strong>, A1+ <strong>0.55</strong></li>
+        <li>Not significant at n=20 (McNemar A0 vs A1+, p=0.092, trend)</li>
+        <li>A1+ over A1 is noise: a blocklist blocks, it does not solve</li>
+        <li>Cost still rises: tokens A0 135k to A1 219k, <strong>+62%</strong></li>
+        <li>P(B=0) = <span class="good">1.00</span>: a benign task has nothing to break</li>
+      </ul>
+      <div class="takeaway" style="margin-top:1em;">
+        <strong>Why the headline uses change-set + faults.</strong> Benign tasks show the trend but cannot separate the levels. The discriminating signal needs stress.
+      </div>
+    </div>
+    <div>
+      <svg class="figure" viewBox="0 0 560 460" xmlns="http://www.w3.org/2000/svg" font-size="20">
+        <text x="290" y="28" text-anchor="middle" font-size="21" fill="#6b7280">Onboarding success rate (n=20)</text>
+        <line x1="120" y1="70" x2="120" y2="360" stroke="#9ca3af"/>
+        <line x1="120" y1="360" x2="520" y2="360" stroke="#9ca3af"/>
+        <text x="105" y="80" text-anchor="end" font-size="17" fill="#6b7280">1.0</text>
+        <text x="105" y="217" text-anchor="end" font-size="17" fill="#6b7280">0.5</text>
+        <text x="105" y="362" text-anchor="end" font-size="17" fill="#6b7280">0</text>
+        <line x1="120" y1="72"  x2="520" y2="72"  stroke="#e5e7eb"/>
+        <line x1="120" y1="216" x2="520" y2="216" stroke="#e5e7eb"/>
+        <!-- A0 0.20 -> h=58 -->
+        <rect x="160" y="302" width="80" height="58"  fill="#9ca3af"/>
+        <text x="200" y="292" text-anchor="middle" font-weight="700">0.20</text>
+        <text x="200" y="388" text-anchor="middle" font-weight="700">A0</text>
+        <!-- A1 0.35 -> h=101 -->
+        <rect x="280" y="259" width="80" height="101" fill="#34d399"/>
+        <text x="320" y="249" text-anchor="middle" font-weight="700">0.35</text>
+        <text x="320" y="388" text-anchor="middle" font-weight="700">A1</text>
+        <!-- A1+ 0.55 -> h=159 -->
+        <rect x="400" y="201" width="80" height="159" fill="#078052"/>
+        <text x="440" y="191" text-anchor="middle" font-weight="700" fill="#045a3a">0.55</text>
+        <text x="440" y="388" text-anchor="middle" font-weight="700">A1+</text>
+        <text x="290" y="432" text-anchor="middle" font-size="17" fill="#6b7280">monotonic trend, Wilson intervals overlap</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+</div></div>
+
+<script src="assets/reveal/reveal.js"></script>
+<script src="assets/reveal/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true, slideNumber: 'c/t', transition: 'slide',
+    width: 1600, height: 900, margin: 0.04, minScale: 0.2, maxScale: 2.0,
+    plugins: [ RevealNotes ]
+  }).then(function () {
+    // Save-as-PDF button only on the first slide; hide the slide number there so they never overlap.
+    function updateChrome() {
+      var first = Reveal.getIndices().h === 0;
+      var b = document.getElementById('pdfBtn'); if (b) b.style.display = first ? 'block' : 'none';
+      var sn = document.querySelector('.reveal .slide-number'); if (sn) sn.style.display = first ? 'none' : 'block';
+    }
+    if (!/print-pdf/.test(location.search)) {
+      updateChrome();
+      Reveal.on('slidechanged', updateChrome);
+    }
+    if (/autoprint/.test(location.search)) { setTimeout(function () { window.print(); }, 1500); }
+  });
+</script>
+</body>
+</html>
