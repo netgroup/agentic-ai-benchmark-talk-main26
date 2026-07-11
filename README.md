@@ -1,5 +1,12 @@
 # A Playground for Benchmarking Agentic AI in Network Management — MAIN 2026 talk
 
+## Live page
+
+**https://netgroup.github.io/agentic-ai-benchmark-talk-main26/**
+
+- Slides, interactive: <https://netgroup.github.io/agentic-ai-benchmark-talk-main26/slides/presentation.html>
+- Slides, PDF: <https://netgroup.github.io/agentic-ai-benchmark-talk-main26/slides/presentation.pdf>
+
 Talk materials for the paper presented at **MAIN 2026** (Mediterranean Artificial
 Intelligence and Networking), Technical Session 5 "AI for Network Design, Modeling
 and Management", 2 July 2026, Mondello (Palermo), Italy.
@@ -18,11 +25,13 @@ docs/
   index.html                 landing page (GitHub Pages, served from main / docs)
   slides/
     presentation.html        self-contained Reveal.js deck (offline)
-    presentation.pdf         exported PDF (generate with the Save as PDF button)
+    presentation.pdf         exported PDF (regenerate with the Save as PDF button)
     assets/
       reveal/                Reveal.js 5.1.0, vendored locally (MIT, see LICENSE inside)
-      ani-gamut-harness.png  ANI-Gamut harness figure
+      cnsm-architecture.png  HAI / NMAA / ANI architecture figure
 ```
+
+GitHub Pages is served from branch `main`, folder `/docs`.
 
 ## Viewing the slides
 
